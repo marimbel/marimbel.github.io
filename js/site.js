@@ -101,7 +101,8 @@
     vbox.className = "voice";
     const script = document.getElementById("narration");
     const text = script ? script.textContent.trim().replace(/\s+/g, " ") : "";
-    const src = `audio/${current}.mp3`;
+    const exts = ["mp3", "m4a", "wav"];
+    let src = `audio/${current}.mp3`;
     vbox.innerHTML = `<span class="label">🔊 Narration</span>
       <audio controls preload="none" src="${src}"></audio>
       <span class="hint">Recorded narration by the author.</span>`;
@@ -124,6 +125,12 @@
     };
     audio.addEventListener("error", fallback);
     // probe whether the file exists without downloading it all
-    fetch(src, { method: "HEAD" }).then(r => { if (!r.ok) fallback(); }).catch(fallback);
+    (async () => {
+      for (const e of exts) {
+        const f = `audio/${current}.${e}`;
+        try { const r = await fetch(f, { method: "HEAD" }); if (r.ok) { audio.src = f; return; } } catch (err) {}
+      }
+      fallback();
+    })();
   }
 })();
