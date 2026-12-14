@@ -3,115 +3,150 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marianna Belmares · Computer Science, CSU East Bay</title>
-<meta name="description" content="Portfolio of Marianna Belmares, computer science student at CSU East Bay. Computer vision, human pose estimation and interactive teaching tools.">
+<title>Marianna Belmares · Deep learning, robotics and multi-agent AI</title>
+<meta name="description" content="Marianna Belmares, computer science at CSU East Bay. Deep learning for robotics, multi-agent systems, applied AI and agent swarms.">
+<meta name="theme-color" content="#0a0e17">
 <meta property="og:title" content="Marianna Belmares">
-<meta property="og:description" content="Computer science at CSU East Bay. Computer vision, pose estimation and interactive tutorials.">
+<meta property="og:description" content="Deep learning for robotics, multi-agent systems, applied AI and agent swarms.">
 <meta property="og:image" content="https://marimbel.github.io/assets/pose-tutorial.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232a63c4'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EMB%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0e17'/%3E%3Cg fill='%2346e6c8'%3E%3Ccircle cx='20' cy='22' r='5'/%3E%3Ccircle cx='44' cy='20' r='5'/%3E%3Ccircle cx='32' cy='44' r='5'/%3E%3C/g%3E%3Cg stroke='%238b7cff' stroke-width='2.5'%3E%3Cline x1='20' y1='22' x2='44' y2='20'/%3E%3Cline x1='20' y1='22' x2='32' y2='44'/%3E%3Cline x1='44' y1='20' x2='32' y2='44'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
-<script>
-  // Apply saved theme before paint to avoid a flash.
-  (function () { try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {} })();
-</script>
 </head>
 <body>
 
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <a class="brand" href="#top">Marianna Belmares</a>
+    <a class="brand" href="#top"><span class="dot"></span>marimbel</a>
     <nav aria-label="Sections">
+      <a href="#focus">Focus</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
-      <button id="theme" class="theme-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
-      </button>
     </nav>
   </div>
 </header>
 
 <main id="top">
 
-<section class="hero wrap">
-  <p class="kicker">Computer Science · CSU East Bay</p>
-  <h1>Hi, I'm Marianna.<br><span class="soft">I build things that help computers see people move.</span></h1>
-  <!-- TODO(Mari): replace with your own 2–3 sentence bio. -->
-  <p class="lede">I'm a computer science student at California State University, East Bay, focused on computer vision. Lately I've been working on human pose estimation: turning noisy per-frame keypoints into stable trajectories that exercise and health apps can trust.</p>
-  <div class="cta">
-    <a class="btn primary" href="#projects">See my work</a>
-    <a class="btn" href="https://github.com/marimbel">GitHub</a>
-    <!-- TODO(Mari): uncomment once resume.pdf is added to /assets -->
-    <!-- <a class="btn" href="assets/resume.pdf">Resume (PDF)</a> -->
+<section class="hero">
+  <canvas id="swarm" aria-hidden="true"></canvas>
+  <div class="wrap hero-inner">
+    <p class="kicker">Marianna Belmares · Computer Science, CSU East Bay</p>
+    <h1>Teaching many agents<br>to <span class="grad">see, decide and move</span> together.</h1>
+    <!-- TODO(Mari): replace with your own 2–3 sentence bio. -->
+    <p class="lede">I work on deep learning for robotics and multi-agent systems: perception that holds up in the real world, policies that coordinate, and swarms that do more together than any single agent could.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn" href="https://github.com/marimbel">GitHub</a>
+      <!-- TODO(Mari): uncomment once resume.pdf is added to /assets -->
+      <!-- <a class="btn" href="assets/resume.pdf">Resume</a> -->
+    </div>
+    <p class="hint">The swarm behind this text is a live boids simulation. Move your cursor through it.</p>
+  </div>
+</section>
+
+<section id="focus" class="wrap section">
+  <p class="eyebrow">01 · Focus areas</p>
+  <h2>What I work on</h2>
+  <div class="focus">
+    <article class="fcard" style="--c: var(--teal)">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="8" width="20" height="16" rx="4"/><circle cx="20" cy="16" r="2.5"/><circle cx="28" cy="16" r="2.5"/><path d="M24 24v6M14 30h20M18 30v10M30 30v10"/></svg>
+      <h3>Deep learning for robotics</h3>
+      <p>Perception and control from data: pose and state estimation, temporal filtering, and learned policies that survive noisy sensors.</p>
+    </article>
+    <article class="fcard" style="--c: var(--violet)">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="12" cy="14" r="5"/><circle cx="36" cy="14" r="5"/><circle cx="24" cy="36" r="5"/><path d="M17 14h14M15 18l7 13M33 18l-7 13"/></svg>
+      <h3>Multi-agent systems</h3>
+      <p>Agents that share information, negotiate and plan jointly. Coordination, communication and multi-agent reinforcement learning.</p>
+    </article>
+    <article class="fcard" style="--c: var(--amber)">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M36 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>
+      <h3>AI for applications</h3>
+      <p>Turning models into tools people use, such as exercise feedback, assistive tech and interactive teaching, with honest evaluation.</p>
+    </article>
+    <article class="fcard" style="--c: var(--pink)">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 14l6 3-6 3zM22 8l6 3-6 3zM34 18l6 3-6 3zM14 30l6 3-6 3zM28 34l6 3-6 3z"/></svg>
+      <h3>Agent swarms</h3>
+      <p>Simple local rules, emergent global behavior. Swarm robotics, decentralized control and LLM agent collectives.</p>
+    </article>
   </div>
 </section>
 
 <section id="projects" class="wrap section">
-  <h2>Projects</h2>
+  <p class="eyebrow">02 · Projects</p>
+  <h2>Selected work</h2>
+  <div class="filters" role="group" aria-label="Filter projects by area">
+    <button type="button" class="on" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="robotics" aria-pressed="false">Robotics</button>
+    <button type="button" data-f="mas" aria-pressed="false">Multi-agent</button>
+    <button type="button" data-f="applied" aria-pressed="false">Applied AI</button>
+    <button type="button" data-f="swarm" aria-pressed="false">Swarms</button>
+  </div>
 
-  <article class="feature">
-    <a class="feature-img" href="https://marimbel.github.io/pose-stabilization/" tabindex="-1" aria-hidden="true">
-      <img src="assets/pose-tutorial.jpg" alt="" width="900" height="340" loading="lazy">
-    </a>
-    <div class="feature-body">
-      <p class="tag">CS663 Computer Vision · Research tutorial · Fall 2026</p>
-      <h3><a href="https://marimbel.github.io/pose-stabilization/">Stabilizing Pose Trajectories</a></h3>
-      <p>An interactive tutorial on temporal filtering for human pose estimation in exercise videos. It compares moving averages, exponential smoothing, the One Euro filter and a Kalman filter on a squat sequence, and measures jitter, lag and joint-angle error.</p>
-      <ul class="bullets">
-        <li><b>Filter Lab:</b> tune each filter with sliders and watch a stick figure and live metrics update.</li>
-        <li><b>Webcam Lab:</b> MediaPipe running in the browser on your camera, raw vs. filtered, with a rep counter and CSV export.</li>
-        <li>Ten narrated sections, a quiz, an annotated bibliography and a reproducible Python experiment.</li>
-      </ul>
-      <ul class="chips" aria-label="Technologies">
-        <li>Python</li><li>JavaScript</li><li>MediaPipe</li><li>Kalman filter</li><li>One Euro filter</li><li>NumPy / SciPy</li>
-      </ul>
-      <p class="links">
-        <a href="https://marimbel.github.io/pose-stabilization/">Open the tutorial →</a>
-        <a href="https://github.com/marimbel/pose-stabilization">Source code</a>
-      </p>
-    </div>
-  </article>
-
-  <!-- TODO(Mari): add more projects. Copy a .card block below for each one. -->
-  <div class="grid">
-    <article class="card placeholder">
-      <p class="tag">Coming soon</p>
-      <h3>Next project</h3>
-      <p>Another class or personal project will go here: what it does, what you built, and a link to the code or a demo.</p>
+  <div class="projects">
+    <article class="project featured" data-areas="robotics applied">
+      <a class="pimg" href="https://marimbel.github.io/pose-stabilization/" tabindex="-1" aria-hidden="true">
+        <img src="assets/pose-tutorial.jpg" alt="" width="900" height="340">
+      </a>
+      <div class="pbody">
+        <ul class="areas"><li class="a-robotics">Robotics</li><li class="a-applied">Applied AI</li></ul>
+        <h3><a href="https://marimbel.github.io/pose-stabilization/">Stabilizing Pose Trajectories</a></h3>
+        <p class="sub">CS663 Computer Vision · Research tutorial · Fall 2026</p>
+        <p>Temporal filtering for human pose estimation: moving average, EMA, One Euro and Kalman filters compared on a squat sequence for jitter, lag and joint-angle error. It's the same state-estimation problem any robot that tracks people has to solve.</p>
+        <ul class="bullets">
+          <li>Interactive Filter Lab with live metrics and an animated skeleton</li>
+          <li>Webcam Lab running MediaPipe in the browser, raw vs. filtered, with rep counting</li>
+          <li>Reproducible Python experiment with known ground truth</li>
+        </ul>
+        <ul class="tech"><li>Python</li><li>MediaPipe</li><li>Kalman filter</li><li>JavaScript</li></ul>
+        <p class="links"><a href="https://marimbel.github.io/pose-stabilization/">Open tutorial →</a><a href="https://github.com/marimbel/pose-stabilization">Code</a></p>
+      </div>
     </article>
-    <article class="card placeholder">
-      <p class="tag">Coming soon</p>
-      <h3>CS663 Project 3</h3>
-      <p>A follow-up that applies the filtering work to real exercise video.</p>
+
+    <!-- TODO(Mari): replace these placeholders with real projects. Set data-areas to any of: robotics mas applied swarm -->
+    <article class="project placeholder" data-areas="swarm mas">
+      <div class="pbody">
+        <ul class="areas"><li class="a-swarm">Swarms</li><li class="a-mas">Multi-agent</li></ul>
+        <h3>Swarm project</h3>
+        <p>Placeholder for a swarm or decentralized-control project, such as a boids or consensus simulation, or a multi-robot coverage task.</p>
+      </div>
+    </article>
+    <article class="project placeholder" data-areas="mas applied">
+      <div class="pbody">
+        <ul class="areas"><li class="a-mas">Multi-agent</li><li class="a-applied">Applied AI</li></ul>
+        <h3>Multi-agent project</h3>
+        <p>Placeholder for a multi-agent RL or LLM-agent project: what the agents do, how they coordinate, and what you measured.</p>
+      </div>
+    </article>
+    <article class="project placeholder" data-areas="robotics">
+      <div class="pbody">
+        <ul class="areas"><li class="a-robotics">Robotics</li></ul>
+        <h3>Robot learning project</h3>
+        <p>Placeholder for a robotics project, in simulation or on hardware.</p>
+      </div>
     </article>
   </div>
 </section>
 
 <section id="skills" class="wrap section">
+  <p class="eyebrow">03 · Toolbox</p>
   <h2>Skills</h2>
-  <!-- TODO(Mari): adjust to match what you're comfortable defending in an interview. -->
+  <!-- TODO(Mari): keep only what you can talk through in an interview, and add what's missing. -->
   <div class="skills">
-    <div>
-      <h3>Languages</h3>
-      <ul class="chips"><li>Python</li><li>JavaScript</li><li>HTML / CSS</li></ul>
-    </div>
-    <div>
-      <h3>Computer vision &amp; data</h3>
-      <ul class="chips"><li>MediaPipe</li><li>OpenCV</li><li>NumPy</li><li>SciPy</li><li>Matplotlib</li><li>Signal filtering</li></ul>
-    </div>
-    <div>
-      <h3>Tools</h3>
-      <ul class="chips"><li>Git &amp; GitHub</li><li>GitHub Pages</li><li>Jupyter</li></ul>
-    </div>
+    <div><h3>Languages</h3><ul class="tech"><li>Python</li><li>JavaScript</li><li>C++</li></ul></div>
+    <div><h3>Deep learning</h3><ul class="tech"><li>PyTorch</li><li>NumPy / SciPy</li><li>OpenCV</li><li>MediaPipe</li></ul></div>
+    <div><h3>Robotics &amp; agents</h3><ul class="tech"><li>ROS 2</li><li>State estimation</li><li>Reinforcement learning</li><li>Multi-agent simulation</li></ul></div>
+    <div><h3>Tools</h3><ul class="tech"><li>Git &amp; GitHub</li><li>Linux</li><li>Jupyter</li></ul></div>
   </div>
 </section>
 
 <section id="contact" class="wrap section contact">
-  <h2>Contact</h2>
-  <p>I'm happy to talk about computer vision, research, or internship opportunities.</p>
+  <p class="eyebrow">04 · Contact</p>
+  <h2>Let's build something with a lot of agents in it.</h2>
+  <p>Open to research collaborations, internships and conversations about robotics and multi-agent AI.</p>
   <p class="cta">
     <a class="btn primary" href="https://github.com/marimbel">github.com/marimbel</a>
-    <!-- TODO(Mari): add the links you want public, for example: -->
+    <!-- TODO(Mari): add the links you want public -->
     <!-- <a class="btn" href="https://www.linkedin.com/in/YOUR-HANDLE">LinkedIn</a> -->
     <!-- <a class="btn" href="mailto:YOU@example.com">Email</a> -->
   </p>
@@ -123,14 +158,6 @@
   <p>© <span id="year">2026</span> Marianna Belmares · Hosted on GitHub Pages</p>
 </footer>
 
-<script>
-  document.getElementById("year").textContent = new Date().getFullYear();
-  document.getElementById("theme").addEventListener("click", function () {
-    var root = document.documentElement;
-    var dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-    root.dataset.theme = dark ? "light" : "dark";
-    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
-  });
-</script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

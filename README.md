@@ -2,7 +2,7 @@
 
 Personal portfolio for Marianna Belmares, served at <https://marimbel.github.io/>.
 
-Plain HTML and CSS with no build step: `index.html` and `assets/style.css`. Edit, commit to `main`, and GitHub Pages republishes in about a minute.
+Plain HTML, CSS and JavaScript with no build step: `index.html`, `assets/style.css`, and `assets/site.js` (project filters and the boids swarm in the hero). Edit, commit to `main`, and GitHub Pages republishes in about a minute.
 
 ## Editing
 
