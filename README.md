@@ -13,5 +13,5 @@ Plain HTML and CSS with no build step: `index.html` and `assets/style.css`. Edit
 ## Related
 
 The CS663 pose-stabilization tutorial that used to live here is now at
-[marimbel/cs663-pose-stabilization](https://github.com/marimbel/cs663-pose-stabilization),
-served at <https://marimbel.github.io/cs663-pose-stabilization/>.
+[marimbel/pose-stabilization](https://github.com/marimbel/pose-stabilization),
+served at <https://marimbel.github.io/pose-stabilization/>.
