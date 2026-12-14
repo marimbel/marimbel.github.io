@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Marianna Belmares</title>
+<link rel="stylesheet" href="/assets/style.css">
+<script>
+  // The CS663 tutorial used to live at the root of this site. Send old links to its new home.
+  (function () {
+    var moved = /^\/(0[1-9]|10)-[a-z-]+\.html$|^\/(lab|webcam|quiz|bibliography)\.html$|^\/(img|audio|css|js|data|experiment|narration)\//;
+    var p = location.pathname;
+    if (moved.test(p)) location.replace("/pose-stabilization" + p + location.search + location.hash);
+  })();
+</script>
+</head>
+<body>
+<main class="wrap hero">
+  <p class="kicker">404</p>
+  <h1>Page not found.</h1>
+  <p class="lede">Looking for the CS663 pose-stabilization tutorial? It has moved.</p>
+  <p class="cta">
+    <a class="btn primary" href="/pose-stabilization/">Open the tutorial</a>
+    <a class="btn" href="/">Back to home</a>
+  </p>
+</main>
+</body>
+</html>

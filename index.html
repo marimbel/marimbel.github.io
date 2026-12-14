@@ -3,87 +3,161 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stabilizing Pose Trajectories</title>
-<meta name="description" content="A graduate research tutorial on temporal filtering and keypoint trajectory stabilization for human pose estimation in exercise videos.">
-<link rel="stylesheet" href="css/style.css">
+<title>Marianna Belmares · Deep learning, robotics and multi-agent AI</title>
+<meta name="description" content="Marianna Belmares, computer science at CSU East Bay. Deep learning for robotics, multi-agent systems, applied AI and agent swarms.">
+<meta name="theme-color" content="#0a0e17">
+<meta property="og:title" content="Marianna Belmares">
+<meta property="og:description" content="Deep learning for robotics, multi-agent systems, applied AI and agent swarms.">
+<meta property="og:image" content="https://marimbel.github.io/assets/pose-tutorial.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0e17'/%3E%3Cg fill='%2346e6c8'%3E%3Ccircle cx='20' cy='22' r='5'/%3E%3Ccircle cx='44' cy='20' r='5'/%3E%3Ccircle cx='32' cy='44' r='5'/%3E%3C/g%3E%3Cg stroke='%238b7cff' stroke-width='2.5'%3E%3Cline x1='20' y1='22' x2='44' y2='20'/%3E%3Cline x1='20' y1='22' x2='32' y2='44'/%3E%3Cline x1='44' y1='20' x2='32' y2='44'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
 </head>
-<body data-page="index">
-<main><div class="content">
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top"><span class="dot"></span>marimbel</a>
+    <nav aria-label="Sections">
+      <a href="#focus">Focus</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
 
 <section class="hero">
-  <div class="kicker">CS663 Computer Vision · Project 1 Research Tutorial</div>
-  <h1>Temporal Filtering and Keypoint Trajectory Stabilization for Human Pose Estimation in Exercise Videos</h1>
-  <p class="meta">By Marianna Belmares · Fall 2026</p>
-  <div id="voice"></div>
-  <p class="lede">Pose estimators like MediaPipe, YOLO-pose and OpenPose look at each video frame more or less on its own. The result is a skeleton that shakes, loses joints for a few frames, and sometimes swaps one joint for another. This tutorial is about the layer that sits between the detector and the app: the <b>temporal filter</b> that turns noisy per-frame keypoints into trajectories you can trust for joint angles, rep counting and form feedback.</p>
-
-  <figure class="hero-fig">
-    <img class="figimg" src="img/hero_knee_path.png" alt="Two panels showing a knee keypoint path over four squats: the raw path on the left is jagged with large outlier spikes; the filtered path on the right follows the dashed true path closely." width="1350" height="510">
-    <figcaption><b>Figure 0.</b> The same knee keypoint over four squats, before and after a One Euro filter. Dashed line: true path. Figure created for this tutorial from the simulated squat used in <a href="09-experiment.html">Section 9</a>.</figcaption>
-  </figure>
+  <canvas id="swarm" aria-hidden="true"></canvas>
+  <div class="wrap hero-inner">
+    <p class="kicker">Marianna Belmares · Computer Science, CSU East Bay</p>
+    <h1>Teaching many agents<br>to <span class="grad">see, decide and move</span> together.</h1>
+    <!-- TODO(Mari): replace with your own 2–3 sentence bio. -->
+    <p class="lede">I work on deep learning for robotics and multi-agent systems: perception that holds up in the real world, policies that coordinate, and swarms that do more together than any single agent could.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn" href="https://github.com/marimbel">GitHub</a>
+      <!-- TODO(Mari): uncomment once resume.pdf is added to /assets -->
+      <!-- <a class="btn" href="assets/resume.pdf">Resume</a> -->
+    </div>
+    <p class="hint">The swarm behind this text is a live boids simulation. Move your cursor through it.</p>
+  </div>
 </section>
 
-<script type="text/plain" id="narration">
-Welcome to my research tutorial on temporal filtering and keypoint trajectory stabilization for human pose estimation in exercise videos.
-Modern pose estimators look at each video frame almost independently, so the skeleton they output shakes, drops joints, and sometimes swaps them.
-That noise becomes a big problem when an exercise app tries to measure a knee angle, count repetitions, or warn you about bad form.
-In this tutorial we will look at why the jitter happens, then work through the filters people use to fix it: moving averages, exponential smoothing, the One Euro filter, and the Kalman filter.
-We will also cover how to handle missing keypoints, the tradeoff between smoothness and lag, and an experiment comparing all of the filters on a squat sequence.
-Along the way there is an interactive filter lab, a live webcam lab, and a short quiz. The whole tutorial takes about twenty to thirty minutes.
-</script>
+<section id="focus" class="wrap section">
+  <p class="eyebrow">01 · Focus areas</p>
+  <h2>What I work on</h2>
+  <div class="focus">
+    <article class="fcard" style="--c: var(--teal)">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="8" width="20" height="16" rx="4"/><circle cx="20" cy="16" r="2.5"/><circle cx="28" cy="16" r="2.5"/><path d="M24 24v6M14 30h20M18 30v10M30 30v10"/></svg>
+      <h3>Deep learning for robotics</h3>
+      <p>Perception and control from data: pose and state estimation, temporal filtering, and learned policies that survive noisy sensors.</p>
+    </article>
+    <article class="fcard" style="--c: var(--violet)">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="12" cy="14" r="5"/><circle cx="36" cy="14" r="5"/><circle cx="24" cy="36" r="5"/><path d="M17 14h14M15 18l7 13M33 18l-7 13"/></svg>
+      <h3>Multi-agent systems</h3>
+      <p>Agents that share information, negotiate and plan jointly. Coordination, communication and multi-agent reinforcement learning.</p>
+    </article>
+    <article class="fcard" style="--c: var(--amber)">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M36 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>
+      <h3>AI for applications</h3>
+      <p>Turning models into tools people use, such as exercise feedback, assistive tech and interactive teaching, with honest evaluation.</p>
+    </article>
+    <article class="fcard" style="--c: var(--pink)">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 14l6 3-6 3zM22 8l6 3-6 3zM34 18l6 3-6 3zM14 30l6 3-6 3zM28 34l6 3-6 3z"/></svg>
+      <h3>Agent swarms</h3>
+      <p>Simple local rules, emergent global behavior. Swarm robotics, decentralized control and LLM agent collectives.</p>
+    </article>
+  </div>
+</section>
 
-<h2>Who this is for</h2>
-<p>You should know what a pose estimator is and be comfortable with basic signals vocabulary (sampling rate, noise, low-pass). No prior Kalman filter experience is needed. By the end you should be able to:</p>
-<ul>
-  <li>explain where keypoint jitter, dropouts and swaps come from;</li>
-  <li>implement a moving average, EMA, One Euro filter and constant-velocity Kalman filter for 2D keypoints;</li>
-  <li>choose and tune a filter for a given exercise and latency budget;</li>
-  <li>handle missing and low-confidence landmarks without inventing motion;</li>
-  <li>measure whether a filter actually helped (jitter, lag, angle error, rep count).</li>
-</ul>
+<section id="projects" class="wrap section">
+  <p class="eyebrow">02 · Projects</p>
+  <h2>Selected work</h2>
+  <div class="filters" role="group" aria-label="Filter projects by area">
+    <button type="button" class="on" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="robotics" aria-pressed="false">Robotics</button>
+    <button type="button" data-f="mas" aria-pressed="false">Multi-agent</button>
+    <button type="button" data-f="applied" aria-pressed="false">Applied AI</button>
+    <button type="button" data-f="swarm" aria-pressed="false">Swarms</button>
+  </div>
 
-<h2>The pipeline in one picture</h2>
-<figure>
-<svg viewBox="0 0 760 150" role="img" aria-label="Pipeline: video frames go into a per-frame pose detector, which outputs raw keypoints; a temporal filter turns them into stable trajectories that feed exercise analytics." style="width:100%;height:auto;font-family:inherit">
-  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
-  <g font-size="13" fill="var(--ink)">
-    <rect x="6" y="40" width="120" height="70" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
-    <text x="66" y="70" text-anchor="middle" font-weight="600">Video frames</text><text x="66" y="90" text-anchor="middle" fill="var(--ink-2)" font-size="11">30–60 fps camera</text>
-    <rect x="160" y="40" width="130" height="70" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
-    <text x="225" y="70" text-anchor="middle" font-weight="600">Pose detector</text><text x="225" y="90" text-anchor="middle" fill="var(--ink-2)" font-size="11">MediaPipe, YOLO-pose</text>
-    <rect x="324" y="40" width="130" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-    <text x="389" y="70" text-anchor="middle" font-weight="700">Temporal filter</text><text x="389" y="90" text-anchor="middle" fill="var(--ink-2)" font-size="11">this tutorial</text>
-    <rect x="488" y="40" width="120" height="70" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
-    <text x="548" y="70" text-anchor="middle" font-weight="600">Stable</text><text x="548" y="88" text-anchor="middle" font-weight="600">trajectories</text>
-    <rect x="642" y="40" width="112" height="70" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
-    <text x="698" y="66" text-anchor="middle" font-weight="600">Analytics</text><text x="698" y="84" text-anchor="middle" fill="var(--ink-2)" font-size="11">angles, reps,</text><text x="698" y="98" text-anchor="middle" fill="var(--ink-2)" font-size="11">form feedback</text>
-    <g stroke="var(--muted)" stroke-width="1.6" marker-end="url(#ar)"><line x1="126" y1="75" x2="158" y2="75"/><line x1="290" y1="75" x2="322" y2="75"/><line x1="454" y1="75" x2="486" y2="75"/><line x1="608" y1="75" x2="640" y2="75"/></g>
-    <text x="306" y="30" text-anchor="middle" fill="var(--ink-2)" font-size="11">raw (x, y, conf)</text>
-    <text x="306" y="132" text-anchor="middle" fill="var(--bad)" font-size="11">jitter · gaps · swaps</text>
-  </g>
-</svg>
-<figcaption><b>Figure 1.</b> Where temporal filtering sits in an exercise-analysis pipeline. Diagram created for this tutorial.</figcaption>
-</figure>
+  <div class="projects">
+    <article class="project featured" data-areas="robotics applied">
+      <a class="pimg" href="https://marimbel.github.io/pose-stabilization/" tabindex="-1" aria-hidden="true">
+        <img src="assets/pose-tutorial.jpg" alt="" width="900" height="340">
+      </a>
+      <div class="pbody">
+        <ul class="areas"><li class="a-robotics">Robotics</li><li class="a-applied">Applied AI</li></ul>
+        <h3><a href="https://marimbel.github.io/pose-stabilization/">Stabilizing Pose Trajectories</a></h3>
+        <p class="sub">CS663 Computer Vision · Research tutorial · Fall 2026</p>
+        <p>Temporal filtering for human pose estimation: moving average, EMA, One Euro and Kalman filters compared on a squat sequence for jitter, lag and joint-angle error. It's the same state-estimation problem any robot that tracks people has to solve.</p>
+        <ul class="bullets">
+          <li>Interactive Filter Lab with live metrics and an animated skeleton</li>
+          <li>Webcam Lab running MediaPipe in the browser, raw vs. filtered, with rep counting</li>
+          <li>Reproducible Python experiment with known ground truth</li>
+        </ul>
+        <ul class="tech"><li>Python</li><li>MediaPipe</li><li>Kalman filter</li><li>JavaScript</li></ul>
+        <p class="links"><a href="https://marimbel.github.io/pose-stabilization/">Open tutorial →</a><a href="https://github.com/marimbel/pose-stabilization">Code</a></p>
+      </div>
+    </article>
 
-<h2>Contents</h2>
-<div class="cards">
-  <a class="card" href="01-intro.html"><span class="n">1</span><h3>Temporal instability</h3><p>How video pose estimation works and why keypoints jitter.</p></a>
-  <a class="card" href="02-trajectories.html"><span class="n">2</span><h3>Landmark trajectories</h3><p>Coordinates, confidence, velocity and noise sources.</p></a>
-  <a class="card" href="03-simple-smoothing.html"><span class="n">3</span><h3>Simple smoothing</h3><p>Moving average, EMA, Gaussian and Savitzky–Golay.</p></a>
-  <a class="card" href="04-one-euro.html"><span class="n">4</span><h3>One Euro filter</h3><p>A low-pass filter whose cutoff follows speed.</p></a>
-  <a class="card" href="05-kalman.html"><span class="n">5</span><h3>Kalman filtering</h3><p>Predict, measure, update with a motion model.</p></a>
-  <a class="card" href="06-missing-keypoints.html"><span class="n">6</span><h3>Missing keypoints</h3><p>Confidence gates, interpolation and prediction.</p></a>
-  <a class="card" href="07-smoothness-latency.html"><span class="n">7</span><h3>Smoothness vs. latency</h3><p>Filter lag and the mobile real-time budget.</p></a>
-  <a class="card" href="08-exercise-analysis.html"><span class="n">8</span><h3>Exercise analysis</h3><p>Angles, rep counting, phases and false alerts.</p></a>
-  <a class="card" href="09-experiment.html"><span class="n">9</span><h3>Experiment</h3><p>Seven filters compared on a squat sequence.</p></a>
-  <a class="card" href="10-limitations.html"><span class="n">10</span><h3>Limitations &amp; future</h3><p>Occlusion, depth and learned temporal models.</p></a>
-  <a class="card" href="lab.html"><span class="n">▶ Interactive</span><h3>Filter Lab</h3><p>Tune filters with sliders and watch the skeleton.</p></a>
-  <a class="card" href="quiz.html"><span class="n">? Interactive</span><h3>Quiz</h3><p>Ten questions to check what you learned.</p></a>
-</div>
+    <!-- TODO(Mari): replace these placeholders with real projects. Set data-areas to any of: robotics mas applied swarm -->
+    <article class="project placeholder" data-areas="swarm mas">
+      <div class="pbody">
+        <ul class="areas"><li class="a-swarm">Swarms</li><li class="a-mas">Multi-agent</li></ul>
+        <h3>Swarm project</h3>
+        <p>Placeholder for a swarm or decentralized-control project, such as a boids or consensus simulation, or a multi-robot coverage task.</p>
+      </div>
+    </article>
+    <article class="project placeholder" data-areas="mas applied">
+      <div class="pbody">
+        <ul class="areas"><li class="a-mas">Multi-agent</li><li class="a-applied">Applied AI</li></ul>
+        <h3>Multi-agent project</h3>
+        <p>Placeholder for a multi-agent RL or LLM-agent project: what the agents do, how they coordinate, and what you measured.</p>
+      </div>
+    </article>
+    <article class="project placeholder" data-areas="robotics">
+      <div class="pbody">
+        <ul class="areas"><li class="a-robotics">Robotics</li></ul>
+        <h3>Robot learning project</h3>
+        <p>Placeholder for a robotics project, in simulation or on hardware.</p>
+      </div>
+    </article>
+  </div>
+</section>
 
-<div class="callout"><span class="title">How to use this tutorial</span>Read the sections in order with the menu or the Next buttons at the bottom of each page. Every page has narration at the top. Numbers in superscript like <a class="cite" href="bibliography.html#r1">[1]</a> link to the <a href="bibliography.html">annotated bibliography</a>. The code shown is in <code>experiment/</code> and <code>js/filters.js</code> in this site's GitHub repository.</div>
+<section id="skills" class="wrap section">
+  <p class="eyebrow">03 · Toolbox</p>
+  <h2>Skills</h2>
+  <!-- TODO(Mari): keep only what you can talk through in an interview, and add what's missing. -->
+  <div class="skills">
+    <div><h3>Languages</h3><ul class="tech"><li>Python</li><li>JavaScript</li><li>C++</li></ul></div>
+    <div><h3>Deep learning</h3><ul class="tech"><li>PyTorch</li><li>NumPy / SciPy</li><li>OpenCV</li><li>MediaPipe</li></ul></div>
+    <div><h3>Robotics &amp; agents</h3><ul class="tech"><li>ROS 2</li><li>State estimation</li><li>Reinforcement learning</li><li>Multi-agent simulation</li></ul></div>
+    <div><h3>Tools</h3><ul class="tech"><li>Git &amp; GitHub</li><li>Linux</li><li>Jupyter</li></ul></div>
+  </div>
+</section>
 
-</div></main>
-<script src="js/site.js"></script>
+<section id="contact" class="wrap section contact">
+  <p class="eyebrow">04 · Contact</p>
+  <h2>Let's build something with a lot of agents in it.</h2>
+  <p>Open to research collaborations, internships and conversations about robotics and multi-agent AI.</p>
+  <p class="cta">
+    <a class="btn primary" href="https://github.com/marimbel">github.com/marimbel</a>
+    <!-- TODO(Mari): add the links you want public -->
+    <!-- <a class="btn" href="https://www.linkedin.com/in/YOUR-HANDLE">LinkedIn</a> -->
+    <!-- <a class="btn" href="mailto:YOU@example.com">Email</a> -->
+  </p>
+</section>
+
+</main>
+
+<footer class="wrap footer">
+  <p>© <span id="year">2026</span> Marianna Belmares · Hosted on GitHub Pages</p>
+</footer>
+
+<script src="assets/site.js" defer></script>
 </body>
 </html>
